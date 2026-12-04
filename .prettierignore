@@ -1,0 +1,14 @@
+.next
+node_modules
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+lighthouse
+public
+# Generated
+components/brand/wordmark-data.ts
+next-env.d.ts
+# Prose is written by hand; keep Prettier off it
+*.md
+*.mdx

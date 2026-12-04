@@ -1,12 +1,31 @@
-node_modules/
-.next/
-out/
-coverage/
-playwright-report/
-test-results/
-.env
-.env.local
-.env.*.local
-.vercel
+# dependencies
+/node_modules
+.pnp
+.pnp.*
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/lighthouse/
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
 *.tsbuildinfo
+
+# env files: only .env.example is committed
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# misc
 .DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Components use semantic classes (bg-surface, text-ink, bg-primary ...).
+ * The values come from --bp-* custom properties, so any section can re-theme
+ * its children: /brand sets them per direction, .bp-inverse flips a section to
+ * its dark variant. Until a direction is chosen, :root holds neutral values.
+ */
+@theme inline {
+  --color-bg: var(--bp-bg);
+  --color-surface: var(--bp-surface);
+  --color-surface-alt: var(--bp-surface-alt);
+  --color-ink: var(--bp-ink);
+  --color-muted: var(--bp-muted);
+  --color-primary: var(--bp-primary);
+  --color-on-primary: var(--bp-on-primary);
+  --color-primary-hover: var(--bp-primary-hover);
+  --color-link: var(--bp-link);
+  --color-accent-text: var(--bp-accent-text);
+  --color-border: var(--bp-border);
+  --color-input-border: var(--bp-input-border);
+  --color-focus: var(--bp-focus);
+  --color-danger: var(--bp-danger);
+  --color-inverse-bg: var(--bp-inverse-bg);
+  --color-inverse-ink: var(--bp-inverse-ink);
+  --color-inverse-muted: var(--bp-inverse-muted);
+  --color-inverse-accent: var(--bp-inverse-accent);
+  --color-on-inverse-accent: var(--bp-on-inverse-accent);
+
+  --radius-bp: var(--bp-radius);
+
+  --font-heading: var(--bp-font-heading);
+  --font-body: var(--bp-font-body);
+}
+
+:root {
+  --bp-bg: #f7f7f5;
+  --bp-surface: #ffffff;
+  --bp-surface-alt: #eeeeeb;
+  --bp-ink: #16181b;
+  --bp-muted: #50555c;
+  --bp-primary: #2b3a33;
+  --bp-on-primary: #ffffff;
+  --bp-primary-hover: #1d2823;
+  --bp-link: #2b3a33;
+  --bp-accent-text: #50555c;
+  --bp-border: #d9dad6;
+  --bp-input-border: #7b8088;
+  --bp-focus: #16181b;
+  --bp-danger: #a12c2c;
+  --bp-inverse-bg: #16181b;
+  --bp-inverse-ink: #f7f7f5;
+  --bp-inverse-muted: #b2b6bc;
+  --bp-inverse-accent: #e7e7e2;
+  --bp-on-inverse-accent: #16181b;
+  --bp-inverse-focus: #e7e7e2;
+  --bp-wm-ink: var(--bp-ink);
+  --bp-wm-muted: var(--bp-muted);
+  --bp-wm-accent: var(--bp-primary);
+  --bp-wm-ink-inverse: var(--bp-inverse-ink);
+  --bp-wm-muted-inverse: var(--bp-inverse-muted);
+  --bp-wm-accent-inverse: var(--bp-inverse-accent);
+  --bp-radius: 0.25rem;
+  --bp-font-heading: ui-sans-serif, system-ui, sans-serif;
+  --bp-font-body: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark sections: swap the light tokens for their inverse counterparts. */
+.bp-inverse {
+  --bp-bg: var(--bp-inverse-bg);
+  --bp-surface: var(--bp-inverse-bg);
+  --bp-ink: var(--bp-inverse-ink);
+  --bp-muted: var(--bp-inverse-muted);
+  --bp-link: var(--bp-inverse-accent);
+  --bp-accent-text: var(--bp-inverse-accent);
+  --bp-primary: var(--bp-inverse-accent);
+  --bp-primary-hover: var(--bp-inverse-ink);
+  --bp-on-primary: var(--bp-on-inverse-accent);
+  --bp-focus: var(--bp-inverse-focus);
+  --bp-border: color-mix(in srgb, var(--bp-inverse-ink) 22%, transparent);
+  --bp-wm-ink: var(--bp-wm-ink-inverse);
+  --bp-wm-muted: var(--bp-wm-muted-inverse);
+  --bp-wm-accent: var(--bp-wm-accent-inverse);
+  background-color: var(--bp-inverse-bg);
+  color: var(--bp-inverse-ink);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bp-bg);
+    color: var(--bp-ink);
+    font-family: var(--bp-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--bp-font-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--bp-link);
+    text-underline-offset: 0.18em;
+  }
+
+  /* One focus style everywhere: a 3px ring in the focus colour, offset from the element. */
+  :focus-visible {
+    outline: 3px solid var(--bp-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--bp-primary);
+    color: var(--bp-on-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

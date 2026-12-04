@@ -4,7 +4,7 @@ Eight phases. Each ends with something you can open in a browser, a passing test
 
 **How you'll see each phase:** once the GitHub repo is connected to Vercel, every phase branch gets its own preview URL. Until then I'll send phone and desktop screenshots.
 
-**Status:** waiting for your OK on this plan.
+**Status:** plan approved 2026-12-04. Phase 1 built; waiting for the brand choice.
 
 ---
 

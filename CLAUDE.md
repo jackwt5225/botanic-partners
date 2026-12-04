@@ -12,7 +12,9 @@ Entity description (use word for word wherever we describe ourselves):
 
 ## Status
 
-Planning. No application code yet. See docs/PLAN.md for the phases and which one is current. Directories and commands below marked _(planned)_ do not exist yet; update this file as each phase lands.
+Phase 1 built: project set-up and three brand directions on /brand. Waiting for Jack to choose a direction. See docs/PLAN.md for the phases. Directories below marked _(planned)_ do not exist yet; update this file as each phase lands.
+
+Next.js note: this is Next.js 16.5 with Cache Components on. Its APIs differ from older versions; read the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code (AGENTS.md, which `next dev` maintains, says the same).
 
 ## Stack
 
@@ -32,42 +34,60 @@ Planning. No application code yet. See docs/PLAN.md for the phases and which one
 
 Do not add a dependency that is not on this list without asking Jack first. Record the answer in DECISIONS.md.
 
-## Structure _(planned)_
+## Structure
 
 ```
 app/                      Next.js routes (App Router)
-  (site)/                 public pages: home, selling, how-it-works, buyers, about, contact, stories
-  (site)/insights/        MDX articles, pillars, newsletter archive
-  (site)/value-my-business/  valuation tool and results
-  (legal)/                privacy, cookies, terms, valuation-disclaimer, conflicts
-  admin/                  auth-protected: leads, buyers, funnel
-  brand/                  brand directions, then the living style guide (noindex)
-  api/                    webhooks (Cal.com), cron, PDF routes
-components/               shared UI (shadcn/ui in components/ui)
-config/valuation.json     every multiple and adjustment, each with source, date and [A] status
-content/                  MDX: insights/, newsletter/, events/, legal/
-content/emails/           nurture email copy for Jack's review (owners/, buyers/)
-content/testimonials.json real, approved entries only
-emails/                   React Email templates
-lib/valuation/            valuation engine and readiness score (pure, server-only, unit-tested)
-lib/db/                   Supabase clients and data access
-lib/newsletter/           provider adapter
-supabase/migrations/      SQL schema and RLS policies
+  layout.tsx, page.tsx    root layout (en-GB) and holding page
+  globals.css             Tailwind import and design tokens (--bp-* custom properties)
+  brand/                  brand directions (noindex); becomes the living style guide
+  (site)/                 public pages _(planned)_
+  (site)/insights/        MDX articles, pillars, newsletter archive _(planned)_
+  (site)/value-my-business/  valuation tool and results _(planned)_
+  (legal)/                privacy, cookies, terms, valuation-disclaimer, conflicts _(planned)_
+  admin/                  auth-protected: leads, buyers, funnel _(planned)_
+  api/                    webhooks (Cal.com), cron, PDF routes _(planned)_
+components/ui/            shadcn-style primitives: button, card, native form controls
+components/brand/         Wordmark component and generated path data
+components/               shared site components (photo placeholder ...)
+lib/brand/directions.ts   the three palettes, fonts and contrast pairings (single source of truth)
+lib/color/contrast.ts     WCAG contrast maths
+lib/utils.ts              cn() class helper
+public/brand/             wordmark and mark SVGs, full colour and reversed
+scripts/brand/wordmark.py regenerates the wordmarks from font outlines (dev only)
+scripts/lighthouse.mjs    mobile Lighthouse with the brief's targets
 tests/                    Vitest unit tests
-e2e/                      Playwright specs
-docs/                     PLAN.md, FUNNEL.md, SEO.md, LAUNCH_CHECKLIST.md
+e2e/                      Playwright specs (mobile and desktop) with axe accessibility checks
+docs/                     PLAN.md; later FUNNEL.md, SEO.md, LAUNCH_CHECKLIST.md
+config/valuation.json     multiples and adjustments with source, date and [A] status _(planned)_
+content/                  MDX content and email copy for review _(planned)_
+emails/                   React Email templates _(planned)_
+lib/valuation/            valuation engine and readiness score _(planned)_
+lib/db/                   Supabase clients and data access _(planned)_
+supabase/migrations/      SQL schema and RLS policies _(planned)_
 ```
 
-## Commands _(planned)_
+## Commands
 
 ```bash
-pnpm dev            # local dev server on :3000
-pnpm build          # production build
-pnpm check          # typecheck + lint + unit tests (run before every commit)
-pnpm test           # Vitest
-pnpm test:e2e       # Playwright (pass --trace off unless debugging)
-pnpm lighthouse     # mobile Lighthouse against a running build
+pnpm install
+pnpm dev                 # local dev server on :3000
+pnpm build               # production build
+pnpm start               # serve the production build on :3000
+pnpm check               # typecheck + lint + format check + unit tests (run before every commit)
+pnpm test                # Vitest unit tests
+pnpm test:e2e            # Playwright: builds, serves on :3100, runs mobile and desktop
+pnpm lighthouse / /brand # mobile Lighthouse against a running server (LH_BASE_URL, CHROME_PATH)
+pnpm format              # Prettier (Markdown is excluded on purpose)
 ```
+
+On a new machine, run `pnpm exec playwright install chromium` once before `pnpm test:e2e`.
+
+Gotchas:
+
+- Stop old `next start` servers before re-running Lighthouse: a stale server serves a build that no longer exists and produces 404s and 500s on CSS.
+- The cloud build workspace cannot reach ui.shadcn.com, so add shadcn components by hand in `components/ui`.
+- New brand colours go in `lib/brand/directions.ts`; the contrast test checks every pairing in `pairings`.
 
 ## Rules that apply to every change
 
